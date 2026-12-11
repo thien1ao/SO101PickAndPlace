@@ -1,0 +1,115 @@
+<mujoco model="so_101">
+  <compiler angle="radian"/>
+
+  <!-- Generated from so101.urdf (mujoco.mj_saveLastXML), then edited by hand:
+       base_link body, jaw collision pads, actuators.
+       Link masses/inertias scaled by 0.2 (CAD values gave a 3.3 kg arm; real SO-101 is ~0.7 kg).
+       DO NOT regenerate this file from so101.urdf - the edits above would be lost. -->
+
+  <default>
+    <default class="so101">
+      <geom type="mesh" rgba="0.7 0.7 0.7 1"/>
+      <!-- detailed meshes from meshes/visual: rendering only, no contacts -->
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2" rgba="0.75 0.75 0.75 1"/>
+      </default>
+      <!-- simplified meshes from meshes/collision: physics only, hidden (group 3) -->
+      <default class="collision">
+        <geom group="3" rgba="0.2 0.6 0.9 0.4"/>
+      </default>
+      <!-- simple box pads on the inner faces of the fingers, used for contacts -->
+      <default class="jaw_pad">
+        <geom type="box" group="3" rgba="0.9 0.2 0.2 0.5" friction="1.5 0.05 0.001" solref="0.004 1" condim="4"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="meshes/collision/base_link.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link1_1" content_type="model/stl" file="meshes/collision/link1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link2_1" content_type="model/stl" file="meshes/collision/link2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link3_1" content_type="model/stl" file="meshes/collision/link3_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link4_1" content_type="model/stl" file="meshes/collision/link4_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link5_1" content_type="model/stl" file="meshes/collision/link5_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="clamp_1" content_type="model/stl" file="meshes/collision/clamp_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="clamp_2" content_type="model/stl" file="meshes/collision/clamp_2.stl" scale="0.001 0.001 0.001"/>
+
+    <mesh name="base_link_visual" content_type="model/stl" file="meshes/visual/base_link.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link1_1_visual" content_type="model/stl" file="meshes/visual/link1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link2_1_visual" content_type="model/stl" file="meshes/visual/link2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link3_1_visual" content_type="model/stl" file="meshes/visual/link3_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link4_1_visual" content_type="model/stl" file="meshes/visual/link4_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link5_1_visual" content_type="model/stl" file="meshes/visual/link5_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="clamp_1_visual" content_type="model/stl" file="meshes/visual/clamp_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="clamp_2_visual" content_type="model/stl" file="meshes/visual/clamp_2.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" childclass="so101">
+    <geom pos="0 0 0" quat="1 0 0 0" mesh="base_link_visual" class="visual"/>
+    <geom pos="0 0 0" quat="1 0 0 0" mesh="base_link" class="collision"/>
+    <body name="link1_1" pos="-9.9e-05 -0.007243 0.027983">
+      <inertial pos="-6.74952e-05 -0.0304904 0.0537666" quat="0.741279 0.0624238 -0.0421672 0.666956" mass="0.0483694" diaginertia="4.0296e-05 3.8994e-05 1.851e-05"/>
+      <joint name="base_link_to_link1" range="-2.0944 2.0944" actuatorfrcrange="-1.5 1.5" damping="0.1" frictionloss="0.05" axis="0 -0.008727 0.999962"/>
+      <geom pos="9.9e-05 0.007243 -0.027983" quat="1 0 0 0" mesh="link1_1_visual" class="visual"/>
+      <geom pos="9.9e-05 0.007243 -0.027983" quat="1 0 0 0" mesh="link1_1" class="collision"/>
+      <body name="link2_1" pos="0.020891 -0.031313 0.091377">
+        <inertial pos="-0.0183886 0.0626104 0.00101204" quat="0.487483 0.509946 -0.505248 0.49703" mass="0.197223" diaginertia="0.000327628 0.000267236 8.61358e-05"/>
+        <joint name="link1_to_link2" range="-3.22886 0.174533" actuatorfrcrange="-1.5 1.5" damping="0.1" frictionloss="0.05" axis="-0.999962 -0.008726 -7.6e-05"/>
+        <geom pos="-0.020792 0.038556 -0.11936" quat="1 0 0 0" mesh="link2_1_visual" class="visual"/>
+        <geom pos="-0.020792 0.038556 -0.11936" quat="1 0 0 0" mesh="link2_1" class="collision"/>
+        <body name="link3_1" pos="0.00151 0.112435 0.029417">
+          <inertial pos="-0.0177515 -0.0654403 -0.000172961" quat="0.496869 0.499452 -0.493993 0.509548" mass="0.180623" diaginertia="0.00028804 0.000238852 7.27092e-05"/>
+          <joint name="link2_to_link3" range="0 3.31613" actuatorfrcrange="-1.5 1.5" damping="0.1" frictionloss="0.05" axis="-0.999924 -0.00865 -0.008802"/>
+          <geom pos="-0.022302 -0.073879 -0.148777" quat="1 0 0 0" mesh="link3_1_visual" class="visual"/>
+          <geom pos="-0.022302 -0.073879 -0.148777" quat="1 0 0 0" mesh="link3_1" class="collision"/>
+          <body name="link4_1" pos="0.00208 -0.134461 0.00412">
+            <inertial pos="-0.0143886 -0.0288027 -0.000205619" quat="0.220056 0.668013 -0.224508 0.674485" mass="0.063547" diaginertia="4.78022e-05 3.4319e-05 2.38788e-05"/>
+            <joint name="link3_to_link4" range="-1.65806 1.65806" actuatorfrcrange="-1.5 1.5" damping="0.1" frictionloss="0.05" axis="-0.999848 0.000153 -0.017451"/>
+            <geom pos="-0.024382 0.060582 -0.152897" quat="1 0 0 0" mesh="link4_1_visual" class="visual"/>
+            <geom pos="-0.024382 0.060582 -0.152897" quat="1 0 0 0" mesh="link4_1" class="collision"/>
+            <body name="link5_1" pos="-0.01732 -0.060045 -0.000831">
+              <inertial pos="-0.000583929 -0.0415391 0.0150558" quat="0.577692 0.411217 0.560252 0.428124" mass="0.111234" diaginertia="0.000201792 0.000142241 0.000115767"/>
+              <joint name="link4_to_link5" range="-4.27606 1.5708" actuatorfrcrange="-1.5 1.5" damping="0.1" frictionloss="0.05" axis="-1e-06 0.999961 0.008803"/>
+              <geom pos="-0.007062 0.120627 -0.152066" quat="1 0 0 0" mesh="link5_1_visual" class="visual"/>
+              <geom pos="-0.007062 0.120627 -0.152066" quat="1 0 0 0" mesh="link5_1" class="collision"/>
+              <body name="clamp_1" pos="-0.052134 -0.220077 -0.186037">
+                <inertial pos="0.0601695 0.144807 0.184483" quat="0.745779 0.661192 0.0475857 -0.0661413" mass="0.0307624" diaginertia="1.72715e-05 1.46295e-05 8.09904e-06"/>
+                <joint name="right_clamp" type="slide" range="0 0.037" actuatorfrcrange="-1.5 1.5" damping="0.5" frictionloss="0.1" axis="0.999848 -0.000154 0.017451"/>
+                <geom pos="0.045072 0.340704 0.033971" quat="1 0 0 0" mesh="clamp_1_visual" class="visual"/>
+                <geom name="pad_right" class="jaw_pad" pos="0.05657 0.12830 0.18497" size="0.0040 0.0400 0.0140"/>
+              </body>
+              <body name="clamp_2" pos="0.072828 -0.222278 -0.183875">
+                <inertial pos="-0.0800042 0.14701 0.185068" quat="0.661192 0.745779 0.0661413 -0.0475857" mass="0.0307624" diaginertia="1.72715e-05 1.46295e-05 8.09904e-06"/>
+                <joint name="left_clamp" type="slide" range="-0.038 0" actuatorfrcrange="-1.5 1.5" damping="0.5" frictionloss="0.1" axis="0.999848 -0.000154 0.017451"/>
+                <geom pos="-0.07989 0.342905 0.031809" quat="1 0 0 0" mesh="clamp_2_visual" class="visual"/>
+                <geom name="pad_left" class="jaw_pad" pos="-0.07659 0.13051 0.18281" size="0.0040 0.0400 0.0140"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    </body>
+  </worldbody>
+
+  <!-- base_link is welded to the world, so MuJoCo's parent/child filter does not apply -->
+  <contact>
+    <exclude body1="base_link" body2="link1_1"/>
+  </contact>
+
+  <equality>
+    <joint name="jaw_mimic" joint1="left_clamp" joint2="right_clamp" polycoef="0 -1 0 0 0"/>
+  </equality>
+
+  <!-- Position servos (Feetech STS3215). forcerange = actuatorfrcrange from the URDF (1.5).
+       gripper: 0 = closed, 0.037 = open (~75 mm between pads); left jaw follows via equality. -->
+  <actuator>
+    <position name="shoulder_pan"  joint="base_link_to_link1" ctrlrange="-2.0944 2.0944" kp="50" kv="1" forcerange="-1.5 1.5"/>
+    <position name="shoulder_lift" joint="link1_to_link2"     ctrlrange="-3.22886 0.174533" kp="50" kv="1" forcerange="-1.5 1.5"/>
+    <position name="elbow_flex"    joint="link2_to_link3"     ctrlrange="0 3.31613" kp="50" kv="1" forcerange="-1.5 1.5"/>
+    <position name="wrist_flex"    joint="link3_to_link4"     ctrlrange="-1.65806 1.65806" kp="50" kv="1" forcerange="-1.5 1.5"/>
+    <position name="wrist_roll"    joint="link4_to_link5"     ctrlrange="-4.27606 1.5708" kp="50" kv="1" forcerange="-1.5 1.5"/>
+    <position name="gripper"       joint="right_clamp"        ctrlrange="0 0.037" kp="200" kv="2" forcerange="-1.5 1.5"/>
+  </actuator>
+</mujoco>
